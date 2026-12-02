@@ -90,6 +90,7 @@
     "zod": "^4.6.6"
   },
   "overrides": {
+    "@azure/msal-node": ">=7.1.0 <8",
     "cross-spawn": ">=7.1.2 <8",
     "decode-uri-component": "0.5.1",
     "lodash": ">=4.17.21",
