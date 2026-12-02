@@ -1,6 +1,7 @@
 // @new-code-test positive src/core/app.ts
 // @new-code-test negative src/core/app.ts
 import { expect, it } from 'bun:test'
+import { randomBytes } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -56,6 +57,10 @@ for (const enabled of [false, true]) {
       minioEndpoint: storage.endpoint,
       minioAccessKey: storage.accessKey,
       minioSecretKey: storage.secretKey,
+      // Own keys: a previously started Sinopebase writes its config keys into process.env.
+      serviceRoleKey: randomBytes(32).toString('hex'),
+      anonKey: randomBytes(32).toString('hex'),
+      jwtSecret: randomBytes(32).toString('hex'),
     })
     let deliveryTimeout: ReturnType<typeof setTimeout> | undefined
     try {
